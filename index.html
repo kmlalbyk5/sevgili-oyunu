@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sana Küçük Bir Oyun ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#ffb6c1, #ff69b4);
+  overflow: hidden;
+  text-align: center;
+}
+
+h1 {
+  color: white;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 40px;
+  cursor: pointer;
+  animation: float 6s linear forwards;
+}
+
+@keyframes float {
+  from { top: 100%; }
+  to { top: -10%; }
+}
+</style>
+</head>
+<body>
+
+<h1>Kalpleri Yakala ❤️</h1>
+<p style="color:white;">Her kalpte sana bir sürpriz var</p>
+
+<script>
+const messages = [
+  "Gülüşün dünyamı güzelleştiriyor 💕",
+  "Sen benim en güzel tesadüfümsün 🌸",
+  "Yanındayken her şey tamam 🤍",
+  "Seni her gün biraz daha seviyorum 💖",
+  "İyi ki varsın, iyi ki biziz ❤️",
+  "Sevgililer Günün Kutlu Olsun Aşkım 💘"
+];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 90 + "vw";
+  document.body.appendChild(heart);
+
+  heart.onclick = () => {
+    alert(messages[Math.floor(Math.random() * messages.length)]);
+    heart.remove();
+  };
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
